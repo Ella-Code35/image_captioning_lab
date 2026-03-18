@@ -1,8 +1,8 @@
-# Image Captioning App
+# Lumina Vision Caption Lab
 
 ## What this does
 - Upload an image and generate a caption using a BLIP model
-- Automatically caption images from a webpage
+- Rebuild toward webpage-based image captioning in a later step
 
 ## Tech used
 - Python
@@ -19,3 +19,9 @@
 ## Notes
 - Model sometimes produces incorrect descriptions (example: monkey interpretation)
 - Output quality depends on image clarity and model limitations
+
+## Personalization
+This version was rebuilt locally after completing the lab environment version, then cleaned and adapted into my EmpirePythonSandbox project structure.
+
+## Current limitation
+The model can misinterpret unusual or highly stylized scenes, which makes it useful for testing model bias and caption quality.

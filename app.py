@@ -7,13 +7,13 @@ from transformers import AutoProcessor, BlipForConditionalGeneration
 processor = AutoProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
 model = BlipForConditionalGeneration.from_pretrained("Salesforce/blip-image-captioning-base")
 
-def caption_image(input_image: np.ndarray):
+def generate_image_caption(input_image: np.ndarray):
     # Convert numpy array to PIL Image and convert to RGB
     raw_image = Image.fromarray(input_image).convert('RGB')
     inputs = processor(raw_image, return_tensors="pt")
 
     # Generate a caption for the image
-    out = model.generate(**inputs,max_length=50)
+    out = model.generate(**inputs, max_length=50)
 
     # Decode the generated tokens to text
     caption = processor.decode(out[0], skip_special_tokens=True)
@@ -21,11 +21,11 @@ def caption_image(input_image: np.ndarray):
     return caption
 
 iface = gr.Interface(
-    fn=caption_image, 
+    fn=generate_image_caption, 
     inputs=gr.Image(), 
     outputs="text",
-    title="Image Captioning",
-    description="This is a simple web app for generating captions for images using a trained model."
+    title="Lumina Vision Caption Lab",
+    description="A local image captioning experiment for exploring scene interpretation and visual storytelling prompts."
 )
 
 iface.launch()
